@@ -1,6 +1,6 @@
 # Stage 3 video script (about 8 to 9 minutes, must be 5 to 10)
 
-Say it in your own words. Line numbers: click the file in VS Code, press **Ctrl+G**,
+Say it in your own words. Line numbers: click the file in Cursor, press **Ctrl+G**,
 type the number.
 
 ## Do these checks first (about 20 minutes)
@@ -38,7 +38,7 @@ cd ~/cs-app-hello && npm start
 ```
 
 Open a third terminal, wide, for the demo commands. Open http://localhost:3000 in
-**two browser tabs**. In VS Code open `server/index.js`, `server/transactions.js`,
+**two browser tabs**. In Cursor open `server/index.js`, `server/transactions.js`,
 `db/indexes.sql`, `db/procedures.sql`, `docs/STAGE3.md`.
 Record with **Cmd+Shift+5**, with the microphone on under Options.
 
@@ -141,10 +141,10 @@ Drop J.K. Dobbins. Click **Submit**.
 > sign someone, the team gets 11. That new row is a phantom. REPEATABLE READ only locks
 > individual rows, so it allows this. SERIALIZABLE locks the whole range."
 
-**DO:** in the third terminal:
+**DO:** in the same third terminal (you are already in `cs-app-hello` from part 2):
 
 ```bash
-cd ~/cs-app-hello/server && npm run demo:concurrency
+cd server && npm run demo:concurrency
 ```
 
 > "This runs that race with my real code. READ COMMITTED and REPEATABLE READ end with 11
