@@ -127,17 +127,16 @@ any team and does not check the 10-player limit.
 - Stage 3: wrote the Add/Drop page, transaction code, indexes, concurrency demo,
   this document and the outline for the demo video.
 - Claude also ran tests while building: `EXPLAIN` before and after the indexes, the
-  concurrency demo, and the Add/Drop page in two browser tabs.
+  concurrency demo, and the Add/Drop page in two browser tabs. It checked the isolation level and
+  deadlock behavior against the official MySQL documentation.
 
 **What I did, and how I verified or changed the AI output**
 
-<!-- SAATVIK: replace each TODO with what you really did and saw. Delete any line you did not do. -->
-
-- TODO: my own decisions (for example, choosing the fantasy football idea)
 - I ran `db/explain.sql` on my Mac. MySQL used an index for all 7 queries. For example, it
   estimated 12 rows for running backs ranked 1 to 24, and 5 rows for players with 200 or more points.
 - I ran the concurrency demo on my Mac. The roster ended with 11 players at READ COMMITTED and
   REPEATABLE READ, and 10 at SERIALIZABLE, where one user was rolled back because of a deadlock.
-- TODO: tried SQL injection text in the form and what happened
-- TODO: official documentation pages I read to check the code
-- TODO: anything I changed myself
+- I added a player with the last name `'); DROP TABLE Player; --`. It was saved as plain text and the
+  Player table was not affected.
+- I tested Add/Drop in two browser tabs. Both tried to sign the same free agent. The second one was
+  rejected, and the player it was dropping stayed on the team.
