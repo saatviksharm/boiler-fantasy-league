@@ -1,23 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
+import PlayersPage from "./PlayersPage";
+import ReportPage from "./ReportPage";
+import AddDropPage from "./AddDropPage";
 
 function App() {
+  const [tab, setTab] = useState("players");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="app">
+      <header>
+        <h1>Boiler Fantasy League</h1>
+        <nav>
+          <button className={tab === "players" ? "active" : ""} onClick={() => setTab("players")}>
+            Manage players
+          </button>
+          <button className={tab === "report" ? "active" : ""} onClick={() => setTab("report")}>
+            Player report
+          </button>
+          <button className={tab === "adddrop" ? "active" : ""} onClick={() => setTab("adddrop")}>
+            Add / drop
+          </button>
+        </nav>
       </header>
+      <main>
+        {tab === "players" && <PlayersPage />}
+        {tab === "report" && <ReportPage />}
+        {tab === "adddrop" && <AddDropPage />}
+      </main>
     </div>
   );
 }
