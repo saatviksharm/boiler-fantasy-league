@@ -29,16 +29,16 @@ All are B+ tree indexes, because the report needs range queries and sorting as
 well as exact matches (Indexes slide 55). "Rows" is MySQL's estimate from
 `EXPLAIN` on the sample data, before and after running `db/indexes.sql`.
 
-| Index | Query it supports | Where it is used | Before | After |
-|---|---|---|---|---|
-| `idx_player_team_rank` (fantasy_team_id, draft_rank) | `WHERE fantasy_team_id = ? ORDER BY draft_rank` | Report by fantasy team; Add/Drop roster and free agent lists; roster count in the transaction | 10 rows + sort | 10 rows, no sort |
-| `idx_player_position_rank` (position_code, draft_rank) | `WHERE position_code = ? AND draft_rank BETWEEN ? AND ?` | Report by position and draft rank range | 38 rows + sort | 12 rows, no sort |
-| `idx_player_proteam_rank` (pro_team_id, draft_rank) | `WHERE pro_team_id = ? ORDER BY draft_rank` | Report by pro team | 4 rows + sort | 4 rows, no sort |
-| `idx_player_points` (total_points) | `WHERE total_points >= ? AND total_points <= ?` | Report by points range | all 100 rows | 5 rows (points >= 200) |
-| `idx_fantasyteam_name` (team_name, owner_name) | `SELECT team_id, team_name, owner_name ... ORDER BY team_name` | Fantasy team dropdown on all three pages | table scan + sort | index only |
-| `idx_proteam_city` (city, nickname, abbreviation) | `SELECT pro_team_id, city, ... ORDER BY city` | Pro team dropdown | table scan + sort | index only |
-| `idx_position_name` (position_name) | `SELECT position_code, position_name ... ORDER BY position_name` | Position dropdown | table scan + sort | index only |
-| `draft_rank` (from UNIQUE) | `WHERE draft_rank BETWEEN ? AND ?` | Report by draft rank only | already there | 10 rows for ranks 1 to 10 |
+| Index                                                  | Query it supports                                                | Where it is used                                                                              | Before            | After                     |
+| ------------------------------------------------------ | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------- | ------------------------- |
+| `idx_player_team_rank` (fantasy_team_id, draft_rank)   | `WHERE fantasy_team_id = ? ORDER BY draft_rank`                  | Report by fantasy team; Add/Drop roster and free agent lists; roster count in the transaction | 10 rows + sort    | 10 rows, no sort          |
+| `idx_player_position_rank` (position_code, draft_rank) | `WHERE position_code = ? AND draft_rank BETWEEN ? AND ?`         | Report by position and draft rank range                                                       | 38 rows + sort    | 12 rows, no sort          |
+| `idx_player_proteam_rank` (pro_team_id, draft_rank)    | `WHERE pro_team_id = ? ORDER BY draft_rank`                      | Report by pro team                                                                            | 4 rows + sort     | 4 rows, no sort           |
+| `idx_player_points` (total_points)                     | `WHERE total_points >= ? AND total_points <= ?`                  | Report by points range                                                                        | all 100 rows      | 5 rows (points >= 200)    |
+| `idx_fantasyteam_name` (team_name, owner_name)         | `SELECT team_id, team_name, owner_name ... ORDER BY team_name`   | Fantasy team dropdown on all three pages                                                      | table scan + sort | index only                |
+| `idx_proteam_city` (city, nickname, abbreviation)      | `SELECT pro_team_id, city, ... ORDER BY city`                    | Pro team dropdown                                                                             | table scan + sort | index only                |
+| `idx_position_name` (position_name)                    | `SELECT position_code, position_name ... ORDER BY position_name` | Position dropdown                                                                             | table scan + sort | index only                |
+| `draft_rank` (from UNIQUE)                             | `WHERE draft_rank BETWEEN ? AND ?`                               | Report by draft rank only                                                                     | already there     | 10 rows for ranks 1 to 10 |
 
 **Column order.** The equality column comes first and the range column second, so
 the matching entries are next to each other in the index (slide 79).
@@ -82,11 +82,11 @@ SERIALIZABLE locks the index range, so they are not permitted (slides 42 to 44).
 
 `npm run demo:concurrency` (in `server/`) runs the race at three levels:
 
-| Level | Final roster |
-|---|---|
-| READ COMMITTED | 11 players (wrong) |
-| REPEATABLE READ | 11 players (wrong) |
-| SERIALIZABLE | 10 players (correct) |
+| Level           | Final roster         |
+| --------------- | -------------------- |
+| READ COMMITTED  | 11 players (wrong)   |
+| REPEATABLE READ | 11 players (wrong)   |
+| SERIALIZABLE    | 10 players (correct) |
 
 **Cost.** SERIALIZABLE means less concurrency (slide 56). Two users changing the same
 team can also deadlock: both hold a shared lock on the range and both want to write.
@@ -122,13 +122,8 @@ any team and does not check the 10-player limit.
 
 **What AI did**
 
-- Stage 2: wrote most of the React pages, Express API, SQL schema, stored procedure,
-  sample data script and documentation.
-- Stage 3: wrote the Add/Drop page, transaction code, indexes, concurrency demo,
-  this document and the outline for the demo video.
-- Claude also ran tests while building: `EXPLAIN` before and after the indexes, the
-  concurrency demo, and the Add/Drop page in two browser tabs. It checked the isolation level and
-  deadlock behavior against the official MySQL documentation.
+- Claude helped create this script and help with navigation during the presentation, which lines to display and which lines to go to
+- Claude also helped generate the non SQL code for my project like React.
 
 **What I did, and how I verified or changed the AI output**
 
